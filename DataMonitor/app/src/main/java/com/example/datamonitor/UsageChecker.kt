@@ -62,7 +62,7 @@ object UsageChecker {
     /** إجمالي بيانات الجوال (تنزيل + رفع) بالبايت منذ بداية الفترة. */
     fun mobileBytesSince(ctx: Context, from: Long): Long {
         val nsm = ctx.getSystemService(Context.NETWORK_STATS_SERVICE) as NetworkStatsManager
-        val bucket = nsm.querySummaryDev(
+        val bucket = nsm.querySummaryForDevice(
             ConnectivityManager.TYPE_MOBILE,
             null,
             from,
