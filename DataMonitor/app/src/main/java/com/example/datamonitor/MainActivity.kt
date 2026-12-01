@@ -48,7 +48,7 @@ class MainActivity : Activity() {
         val accessBtn = Button(this).apply { text = "منح إذن الوصول لبيانات الاستخدام" }
         val refreshBtn = Button(this).apply { text = "تحديث الاستهلاك الآن" }
 
-        listOf(usageText, limitInput, dayInput, saveBtn, accessBtn, refreshBtn).forEach(root::addView)
+        listOf(usageText, limitInput, dayInput, saveBtn, accessBtn, refreshBtn).forEach { root.addView(it) }
         setContentView(root)
 
         limitInput.setText(UsageChecker.getLimitMb(this).takeIf { it > 0 }?.toString() ?: "")
